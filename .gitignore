@@ -22,3 +22,8 @@ secrets/
 .DS_Store
 Thumbs.db
 *.log
+
+# Video intermediates
+video/audio/
+video/raw_video/
+video/master_audio.wav
