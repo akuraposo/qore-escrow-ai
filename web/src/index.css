@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #F5F6FA;
+  --surface: #FFFFFF;
+  --surface-subtle: #EEF0F6;
+  --surface-chart-muted: #E6E9F2;
+  --border-hairline: #EAECEF;
+  --border-pill: #E2E4EA;
+  --ink-primary: #111216;
+  --ink-obsidian: #0F1014;
+  --ink-secondary: #6E7280;
+  --ink-muted: #9A9EAB;
+  --accent-cobalt: #2845FF;
+  --accent-cobalt-deep: #1D35D8;
+  --status-emerald: #22B573;
+  --status-orange: #FF6D28;
+  --status-crimson: #E53935;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--canvas);
+  color: var(--ink-primary);
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial diagonal hatch patterns matching design.md */
+.hatch-cobalt {
+  background-color: #2845FF;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.22) 2px,
+    transparent 2px,
+    transparent 7px
+  );
+}
+
+.hatch-orange {
+  background-color: #FF6D28;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.2) 2px,
+    transparent 2px,
+    transparent 7px
+  );
+}
+
+.hatch-slate {
+  background-color: #E6E9F2;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.65),
+    rgba(255, 255, 255, 0.65) 2px,
+    transparent 2px,
+    transparent 7px
+  );
+}

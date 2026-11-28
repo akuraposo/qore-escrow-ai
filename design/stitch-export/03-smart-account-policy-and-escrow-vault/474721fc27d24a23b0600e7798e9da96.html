@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Agent Command Overview</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            canvas: '#F5F6FA',
+            cobalt: '#2845FF',
+            'cobalt-deep': '#1D35D8',
+            obsidian: '#0F1014',
+            hairline: '#EAECEF',
+            'border-pill': '#E2E4EA',
+            'ink-primary': '#111216',
+            'ink-secondary': '#6E7280',
+            'ink-muted': '#9A9EAB',
+            'status-emerald': '#22B573',
+            'status-orange': '#FF6D28',
+            'surface-subtle': '#EEF0F6',
+            'chart-muted': '#E6E9F2',
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Tabular numeric discipline across all figures */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    
+    /* Diagonal hatch pattern */
+    .hatch-pattern {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.28),
+        rgba(255, 255, 255, 0.28) 3px,
+        transparent 3px,
+        transparent 7px
+      );
+    }
+    .hatch-pattern-subtle {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(17, 18, 22, 0.04),
+        rgba(17, 18, 22, 0.04) 2.5px,
+        transparent 2.5px,
+        transparent 6px
+      );
+    }
+  </style>
+<meta content="web_standard" name="shell-type"/></head>
+<body class="bg-canvas text-ink-primary font-sans antialiased min-h-screen p-0 m-0">
+<!-- Main Container: 1440px desktop frame with 72px topbar -->
+<div class="max-w-[1440px] mx-auto min-h-screen flex flex-col">
+<!-- Top Navigation Bar: 72px height, 3-zone flex, zero sidebar -->
+<header class="h-[72px] px-8 bg-white border-b border-hairline flex items-center justify-between sticky top-0 z-30">
+<!-- Left: Bold Geometric Wordmark -->
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-xl bg-cobalt flex items-center justify-center text-white">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="18">
+<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+</svg>
+</div>
+<div class="flex items-baseline space-x-1.5">
+<span class="text-[17px] font-bold tracking-tight text-ink-primary">QoreEscrow</span>
+<span class="text-[11px] font-semibold tracking-wider text-cobalt bg-cobalt/10 px-1.5 py-0.5 rounded-full uppercase font-mono">AI</span>
+</div>
+</div>
+<!-- Center: 4 Centered Floating White Pill Tabs -->
+<nav class="flex items-center space-x-1 bg-surface-subtle p-1 rounded-full border border-hairline">
+<button class="px-5 py-1.5 rounded-full text-[13px] font-semibold text-white bg-obsidian transition-all shadow-none">
+          Overview
+        </button>
+<button class="px-5 py-1.5 rounded-full text-[13px] font-medium text-ink-secondary hover:text-ink-primary transition-all">
+          Audit Lab
+        </button>
+<button class="px-5 py-1.5 rounded-full text-[13px] font-medium text-ink-secondary hover:text-ink-primary transition-all">
+          Smart Account
+        </button>
+<button class="px-5 py-1.5 rounded-full text-[13px] font-medium text-ink-secondary hover:text-ink-primary transition-all">
+          On-Chain Proofs
+        </button>
+</nav>
+<!-- Right: Status indicator + Connected QoreX Avatar Pill -->
+<div class="flex items-center space-x-3">
+<!-- Testnet Badge Pill -->
+<div class="flex items-center space-x-2 px-3.5 py-1.5 bg-white border border-border-pill rounded-full">
+<span class="w-2 h-2 rounded-full bg-status-emerald animate-pulse"></span>
+<span class="text-[12px] font-mono font-medium text-ink-secondary tracking-tight">qorechain-diana</span>
+</div>
+<!-- Wallet / Connected Agent Chip -->
+<div class="flex items-center space-x-2.5 pl-2 pr-3.5 py-1 bg-white border border-border-pill rounded-full hover:border-ink-secondary transition-all cursor-pointer">
+<div class="w-7 h-7 rounded-full bg-gradient-to-tr from-cobalt to-indigo-400 flex items-center justify-center text-white text-[11px] font-bold font-mono">
+            QX
+          </div>
+<div class="flex flex-col text-left">
+<div class="flex items-center space-x-1.5">
+<span class="text-[12px] font-medium text-ink-primary">QoreX</span>
+<span class="text-[10px] text-ink-muted">·</span>
+<span class="text-[11px] font-mono text-ink-secondary">qor1...8f2a</span>
+</div>
+</div>
+<svg class="w-3.5 h-3.5 text-ink-muted ml-0.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-8"><div class="flex flex-col w-full">
+<!-- Subheader / Control Surface -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-8 border-b border-border-hairline">
+<div class="flex flex-col space-y-1">
+<div class="flex items-center space-x-2">
+<span class="font-mono-data text-micro-label uppercase tracking-widest text-ink-muted">MODULE 04 // ABSTRACT ACCOUNT &amp; SPENDING RULES</span>
+<span class="text-ink-muted">/</span>
+<span class="font-mono-data text-micro-label text-accent-cobalt font-medium">COSMOS SDK x/aa</span>
+</div>
+<h1 class="font-card-title text-headline-hero text-ink-primary font-semibold tracking-tight">Smart Account Policy and Escrow Vault</h1>
+<p class="font-body-default text-body-default text-ink-secondary max-w-2xl">
+        Cosmos-SDK x/abstractaccount delegation policy, real-time SpendingRule limits, and QoreX multi-sig escalation queue.
+      </p>
+</div>
+<div class="flex items-center space-x-3 self-start lg:self-center">
+<div class="flex items-center space-x-2 px-3 py-1.5 bg-surface-subtle border border-border-pill rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-status-emerald"></span>
+<span class="font-mono-data text-ledger-row text-ink-secondary">Target: <strong class="text-ink-primary font-mono">0xDianaEscrow</strong> · EVM 9800</span>
+</div>
+<button class="flex items-center space-x-2 px-4 py-1.5 bg-surface border border-border-pill hover:border-ink-secondary rounded-full font-ledger-row text-ledger-row text-ink-primary transition-all">
+<span class="material-symbols-outlined text-[16px] text-ink-secondary">tune</span>
+<span>Policy Config</span>
+</button>
+</div>
+</div>
+<!-- Main Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-5 pt-8">
+<!-- TOP ROW, Card 1: Electric Cobalt Hero Card -->
+<div class="bg-primary-container rounded-[24px] p-6 relative overflow-hidden text-on-primary flex flex-col justify-between min-h-[320px] shadow-sm">
+<!-- Decorative Concentric Arc Rings (Stylistic Swiss cryptography watermark) -->
+<div class="absolute -right-16 -top-16 w-80 h-80 rounded-full border border-white/20 pointer-events-none"></div>
+<div class="absolute -right-28 -top-28 w-[420px] h-[420px] rounded-full border border-white/10 pointer-events-none"></div>
+<div class="absolute -right-40 -top-40 w-[540px] h-[540px] rounded-full border border-white/5 pointer-events-none"></div>
+<!-- Top Row: Badge & Action -->
+<div class="relative z-10 flex items-center justify-between">
+<div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-white font-ledger-row text-ledger-row">
+<span class="w-2 h-2 rounded-full bg-status-emerald animate-pulse"></span>
+<span>x/abstractaccount Active</span>
+</div>
+<button class="w-8 h-8 rounded-full border border-white/20 hover:bg-white/10 flex items-center justify-center text-white transition-all">
+<span class="material-symbols-outlined text-[18px]">cached</span>
+</button>
+</div>
+<!-- Middle Content -->
+<div class="relative z-10 my-4 space-y-2">
+<span class="font-mono-data text-micro-label uppercase tracking-widest text-on-primary-container font-medium block">
+          DELEGATED RUNTIME SESSION
+        </span>
+<h2 class="font-headline-hero text-headline-hero font-normal text-white leading-tight">
+          Delegated Ed25519 Agent Key · Owner ML-DSA-87 Offline
+        </h2>
+</div>
+<!-- Bottom Metadata Strip -->
+<div class="relative z-10 pt-4 border-t border-white/20 flex flex-wrap items-center justify-between gap-2 font-mono-data text-micro-label text-on-primary-container">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-[15px] text-white">verified_user</span>
+<span>Dilithium-5 Master Vault</span>
+</div>
+<div class="flex items-center space-x-1 text-white">
+<span class="text-white/60">Session Expires:</span>
+<span class="tabular-nums font-medium text-white">14h 22m</span>
+</div>
+</div>
+</div>
+<!-- TOP ROW, Card 2: SpendingRule Guardrails -->
+<div class="bg-surface rounded-[24px] p-6 border border-border-hairline flex flex-col justify-between shadow-sm">
+<div class="flex items-center justify-between pb-3">
+<div>
+<h3 class="font-card-title text-card-title text-ink-primary font-semibold">SpendingRule Guardrails</h3>
+<p class="font-body-default text-micro-label text-ink-muted">Deterministic on-chain payout caps</p>
+</div>
+<span class="material-symbols-outlined text-ink-muted text-[20px]">shield_lock</span>
+</div>
+<!-- Numeric Metrics Display -->
+<div class="grid grid-cols-2 gap-4 py-2">
+<div>
+<div class="font-kpi-numeral text-[36px] font-medium text-ink-primary leading-tight tabular-nums tracking-tight">0.60 <span class="text-sm font-normal text-ink-muted">QOR</span></div>
+<span class="font-ledger-row text-micro-label text-ink-secondary">Per-Tx Hard Limit</span>
+</div>
+<div>
+<div class="font-kpi-numeral text-[36px] font-medium text-ink-secondary leading-tight tabular-nums tracking-tight">1.50 <span class="text-sm font-normal text-ink-muted">QOR</span></div>
+<span class="font-ledger-row text-micro-label text-ink-muted">24h Aggregate Cap</span>
+</div>
+</div>
+<!-- 3-Segment Capacity Progress Bar -->
+<div class="my-3 space-y-1.5">
+<div class="h-2.5 rounded-full overflow-hidden flex bg-surface-subtle">
+<div class="bg-accent-cobalt h-full transition-all duration-500" style="width: 40%" title="0.60 QOR Settled"></div>
+<div class="bg-status-orange h-full transition-all duration-500" style="width: 27%" title="0.41 QOR In Escrow"></div>
+<div class="bg-surface-chart-muted h-full" style="width: 33%" title="Remaining Capacity"></div>
+</div>
+<div class="flex justify-between items-center font-mono-data text-micro-label text-ink-muted pt-1">
+<div class="flex items-center space-x-1.5">
+<span class="w-2 h-2 rounded-full bg-accent-cobalt"></span>
+<span class="text-ink-secondary font-medium">0.60 QOR Settled (40%)</span>
+</div>
+<div class="flex items-center space-x-1.5">
+<span class="w-2 h-2 rounded-full bg-status-orange"></span>
+<span class="text-ink-secondary font-medium">0.41 QOR Held (27%)</span>
+</div>
+</div>
+</div>
+<!-- Bottom Badges & Scope Details -->
+<div class="pt-3 border-t border-border-hairline flex flex-col space-y-2">
+<div class="flex items-center justify-between text-micro-label">
+<span class="font-ledger-row text-ink-secondary">Allowed Denoms:</span>
+<div class="flex space-x-1.5 font-mono-data">
+<span class="px-2 py-0.5 rounded-full bg-surface-subtle border border-border-pill text-ink-primary font-medium">uqor</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-subtle border border-border-pill text-ink-secondary">fUSD (Diana Bridge)</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-micro-label font-mono-data">
+<span class="font-ledger-row text-ink-secondary font-sans">Whitelisted Method:</span>
+<span class="text-accent-cobalt bg-on-primary-container/20 px-2 py-0.5 rounded-md">releaseAuditPayout(bytes32)</span>
+</div>
+</div>
+</div>
+<!-- TOP ROW, Card 3: Scoped EVM Window -->
+<div class="bg-surface rounded-[24px] p-6 border border-border-hairline flex flex-col justify-between shadow-sm">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-card-title text-card-title text-ink-primary font-semibold">Scoped EVM Window</h3>
+<p class="font-body-default text-micro-label text-ink-muted">Execution lease &amp; invocation quotas</p>
+</div>
+<span class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-status-emerald border border-status-emerald/20 font-ledger-row text-micro-label font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-status-emerald"></span>
+<span>Active Lease</span>
+</span>
+</div>
+<!-- Big Metric Countdown -->
+<div class="my-4">
+<div class="flex items-baseline space-x-2">
+<span class="font-kpi-numeral text-[40px] font-medium text-ink-primary tabular-nums tracking-tight">542</span>
+<span class="font-body-default text-ink-secondary font-medium">blocks remaining</span>
+</div>
+<p class="font-body-default text-micro-label text-ink-muted mt-0.5">~18 minutes remaining at 2.0s block interval</p>
+</div>
+<!-- Call Quota Pill Bar -->
+<div class="space-y-3 py-2 bg-surface-subtle/60 p-3.5 rounded-2xl border border-border-hairline">
+<div class="flex items-center justify-between text-micro-label">
+<span class="font-ledger-row text-ink-secondary">Autonomous Call Quota:</span>
+<span class="font-mono-data text-ink-primary font-semibold">2 / 5 txs consumed</span>
+</div>
+<div class="grid grid-cols-5 gap-1.5">
+<div class="h-2 rounded-full bg-accent-cobalt"></div>
+<div class="h-2 rounded-full bg-accent-cobalt"></div>
+<div class="h-2 rounded-full bg-border-pill"></div>
+<div class="h-2 rounded-full bg-border-pill"></div>
+<div class="h-2 rounded-full bg-border-pill"></div>
+</div>
+<div class="text-[12px] font-mono-data text-ink-muted truncate">
+          allowed_target: <span class="text-ink-primary">BountyEscrow.sol (0x77...2b19)</span>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="pt-3">
+<button class="w-full flex items-center justify-center space-x-2 py-2 px-4 rounded-full border border-border-pill text-ink-primary hover:bg-surface-subtle text-ledger-row font-medium transition-all">
+<span class="material-symbols-outlined text-[16px] text-ink-secondary">add_circle</span>
+<span>Open New Scoped Window</span>
+</button>
+</div>
+</div>
+</div>
+<!-- BOTTOM ROW: Asymmetric 2:1 Split (Queue Ledger + Health Diagnostics) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-5 pt-5 pb-10">
+<!-- Card 4: Over-Cap Escalation Queue (Span 2 cols) -->
+<div class="lg:col-span-2 bg-surface rounded-[24px] p-6 border border-border-hairline flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-border-hairline">
+<div>
+<div class="flex items-center space-x-2">
+<h3 class="font-card-title text-card-title text-ink-primary font-semibold">Over-Cap Escalation Queue</h3>
+<span class="font-mono-data text-micro-label text-ink-muted bg-surface-subtle px-2 py-0.5 rounded-full">qorex://propose</span>
+</div>
+<p class="font-body-default text-micro-label text-ink-secondary mt-0.5">
+              High-severity findings exceeding 0.60 QOR agent autonomous threshold — pending human multi-sig approval.
+            </p>
+</div>
+<div class="flex items-center space-x-2 font-ledger-row text-micro-label">
+<span class="px-3 py-1 bg-surface-subtle rounded-full text-ink-primary font-medium border border-border-pill">All Blocked (2)</span>
+<span class="px-3 py-1 bg-white hover:bg-surface-subtle rounded-full text-ink-secondary border border-border-pill cursor-pointer transition-all">Simulated OK</span>
+</div>
+</div>
+<!-- Ledger Rows List -->
+<div class="divide-y divide-border-hairline mt-2">
+<!-- Escalation Row 1 -->
+<div class="py-4 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-surface-subtle/30 px-2 rounded-xl transition-all">
+<div class="flex items-start space-x-3.5">
+<div class="w-10 h-10 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center text-status-orange font-mono font-bold text-sm shrink-0 mt-0.5">
+                CR
+              </div>
+<div>
+<div class="flex items-center space-x-2">
+<span class="font-ledger-row text-ledger-row font-semibold text-ink-primary">Reentrancy in DianaPool2.sol:L142</span>
+<span class="px-2 py-0.5 rounded-full text-[11px] font-ledger-row font-medium bg-[#FFF2EA] text-status-orange border border-[#FFD8C2] flex items-center space-x-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-orange"></span>
+<span>SpendingRule Blocked</span>
+</span>
+</div>
+<div class="flex items-center space-x-2 text-micro-label text-ink-muted mt-1 font-mono-data">
+<span>Reported by qor1k892x3df9v0q2w...</span>
+<span>·</span>
+<span>14 mins ago</span>
+<span>·</span>
+<span class="text-status-emerald font-medium">✓ EVM Sim Passed (Gas 68k)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-4 self-end md:self-center shrink-0">
+<div class="text-right">
+<div class="font-mono-data text-ledger-row font-semibold text-ink-primary tabular-nums">1.85 QOR</div>
+<div class="text-[11px] font-mono-data text-status-orange">+1.25 over limit</div>
+</div>
+<button class="px-4 py-2 rounded-full bg-ink-obsidian hover:bg-black text-white font-ledger-row text-micro-label font-medium flex items-center space-x-1.5 transition-all shadow-sm">
+<span>Approve in QoreX</span>
+<span class="material-symbols-outlined text-[13px]">arrow_outward</span>
+</button>
+</div>
+</div>
+<!-- Escalation Row 2 -->
+<div class="py-4 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-surface-subtle/30 px-2 rounded-xl transition-all">
+<div class="flex items-start space-x-3.5">
+<div class="w-10 h-10 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center text-status-orange font-mono font-bold text-sm shrink-0 mt-0.5">
+                CR
+              </div>
+<div>
+<div class="flex items-center space-x-2">
+<span class="font-ledger-row text-ledger-row font-semibold text-ink-primary">Cross-Chain Precompile Gas Griefing</span>
+<span class="px-2 py-0.5 rounded-full text-[11px] font-ledger-row font-medium bg-[#FFF2EA] text-status-orange border border-[#FFD8C2] flex items-center space-x-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-orange"></span>
+<span>SpendingRule Blocked</span>
+</span>
+</div>
+<div class="flex items-center space-x-2 text-micro-label text-ink-muted mt-1 font-mono-data">
+<span>Reported by qor1v82p498f3...</span>
+<span>·</span>
+<span>1 hr ago</span>
+<span>·</span>
+<span class="text-status-emerald font-medium">✓ EVM Sim Passed (Gas 92k)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-4 self-end md:self-center shrink-0">
+<div class="text-right">
+<div class="font-mono-data text-ledger-row font-semibold text-ink-primary tabular-nums">2.40 QOR</div>
+<div class="text-[11px] font-mono-data text-status-orange">+1.80 over limit</div>
+</div>
+<button class="px-4 py-2 rounded-full bg-ink-obsidian hover:bg-black text-white font-ledger-row text-micro-label font-medium flex items-center space-x-1.5 transition-all shadow-sm">
+<span>Approve in QoreX</span>
+<span class="material-symbols-outlined text-[13px]">arrow_outward</span>
+</button>
+</div>
+</div>
+<!-- Precedent / Executed Row 3 -->
+<div class="py-4 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-surface-subtle/30 px-2 rounded-xl transition-all opacity-85">
+<div class="flex items-start space-x-3.5">
+<div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-status-emerald font-mono font-bold text-sm shrink-0 mt-0.5">
+                OK
+              </div>
+<div>
+<div class="flex items-center space-x-2">
+<span class="font-ledger-row text-ledger-row font-medium text-ink-primary">ML-KEM Key Exchange Salt Reuse Fix</span>
+<span class="px-2 py-0.5 rounded-full text-[11px] font-ledger-row font-medium bg-[#E8F8F0] text-status-emerald border border-status-emerald/20 flex items-center space-x-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-emerald"></span>
+<span>Multi-Sig Executed</span>
+</span>
+</div>
+<div class="flex items-center space-x-2 text-micro-label text-ink-muted mt-1 font-mono-data">
+<span>Audit Proposal #42</span>
+<span>·</span>
+<span>PR #182 merged</span>
+<span>·</span>
+<span>Yesterday, 4:15 PM</span>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-4 self-end md:self-center shrink-0">
+<div class="text-right">
+<div class="font-mono-data text-ledger-row font-semibold text-ink-secondary tabular-nums">3.00 QOR</div>
+<div class="text-[11px] font-mono-data text-status-emerald">Settled on-chain</div>
+</div>
+<a class="px-3 py-1.5 rounded-full border border-border-pill hover:bg-surface-subtle text-ink-secondary hover:text-ink-primary font-ledger-row text-micro-label flex items-center space-x-1 transition-all" href="javascript:void(0)">
+<span>View Proof</span>
+<span class="material-symbols-outlined text-[12px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer navigation -->
+<div class="pt-4 mt-2 border-t border-border-hairline flex items-center justify-between text-micro-label text-ink-muted">
+<span>Showing 2 active threshold escalations requiring 2-of-3 signatures</span>
+<a class="text-accent-cobalt hover:underline font-ledger-row font-medium flex items-center space-x-1" href="javascript:void(0)">
+<span>View Governance History</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Card 5: Contract Precompile Health (Span 1 col) -->
+<div class="bg-surface rounded-[24px] p-6 border border-border-hairline flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between pb-4 border-b border-border-hairline">
+<div>
+<h3 class="font-card-title text-card-title text-ink-primary font-semibold">Precompile Health</h3>
+<p class="font-body-default text-micro-label text-ink-muted">Diana EVM 9800 State Verification</p>
+</div>
+<span class="font-mono-data text-[11px] px-2.5 py-1 rounded-full bg-surface-subtle text-ink-secondary border border-border-pill">
+            v1.14-pqc
+          </span>
+</div>
+<!-- Precompile List -->
+<div class="space-y-3.5 pt-4">
+<!-- Item 1: Contract Address -->
+<div class="p-3 rounded-2xl bg-surface-subtle/50 border border-border-hairline space-y-1">
+<div class="flex items-center justify-between text-micro-label">
+<span class="font-ledger-row text-ink-secondary font-medium">BountyEscrow.sol</span>
+<span class="font-mono-data text-status-emerald text-[11px] flex items-center space-x-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-emerald"></span>
+<span>Synced (4,891,024)</span>
+</span>
+</div>
+<div class="font-mono-data text-[12px] text-ink-primary select-all">
+              0x77E4429B0019C4A2b19
+            </div>
+</div>
+<!-- Item 2: Precompile 01 -->
+<div class="p-3 rounded-2xl bg-surface-subtle/50 border border-border-hairline space-y-1">
+<div class="flex items-center justify-between text-micro-label">
+<span class="font-mono-data text-ink-primary font-medium">0x...0a01 pqcVerify</span>
+<span class="font-mono-data text-status-emerald text-[11px] flex items-center space-x-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-emerald"></span>
+<span>Active</span>
+</span>
+</div>
+<div class="flex items-center justify-between text-micro-label font-mono-data text-ink-muted">
+<span>ML-DSA-87 verify</span>
+<span class="text-ink-secondary">1.42ms execution</span>
+</div>
+</div>
+<!-- Item 3: Precompile 02 -->
+<div class="p-3 rounded-2xl bg-surface-subtle/50 border border-border-hairline space-y-1">
+<div class="flex items-center justify-between text-micro-label">
+<span class="font-mono-data text-ink-primary font-medium">0x...0a02 pqcKeyStatus</span>
+<span class="font-mono-data text-status-emerald text-[11px] flex items-center space-x-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-emerald"></span>
+<span>possessionProven</span>
+</span>
+</div>
+<div class="flex items-center justify-between text-micro-label font-mono-data text-ink-muted">
+<span>Standard: NIST FIPS 204</span>
+<span class="text-status-emerald font-medium">Validated</span>
+</div>
+</div>
+<!-- Item 4: Liquidity Snapshot -->
+<div class="p-3.5 rounded-2xl bg-surface-subtle border border-border-hairline">
+<div class="flex items-center justify-between text-micro-label">
+<span class="font-ledger-row text-ink-secondary">Pool-2 fUSD AMM Depth</span>
+<span class="text-status-emerald font-mono-data font-semibold">+0.85% (1h)</span>
+</div>
+<div class="font-kpi-numeral text-headline-hero text-ink-primary font-semibold tabular-nums mt-0.5">
+              $142,500 <span class="text-xs font-mono font-normal text-ink-secondary">fUSD</span>
+</div>
+<div class="flex items-center justify-between text-micro-label font-mono-data text-ink-muted pt-1">
+<span>Vault Free Reserve</span>
+<span class="text-ink-primary font-medium">48.50 QOR</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<div class="pt-4 border-t border-border-hairline">
+<button class="w-full py-2 px-3 rounded-full bg-surface-subtle hover:bg-border-pill text-ink-primary font-ledger-row text-micro-label font-semibold flex items-center justify-center space-x-1.5 transition-all">
+<span class="material-symbols-outlined text-[15px] text-ink-secondary">terminal</span>
+<span>Benchmark Precompile Latency</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Global Status Line -->
+<div class="flex flex-col sm:flex-row items-center justify-between py-4 px-2 text-micro-label text-ink-muted border-t border-border-hairline font-mono-data gap-2">
+<div class="flex items-center space-x-3">
+<span class="flex items-center space-x-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-status-emerald"></span>
+<span>Diana Consensus 9800: Height #4,891,024</span>
+</span>
+<span>·</span>
+<span>Gas Voucher: 0.0001 QOR / tx Sponsored</span>
+</div>
+<div class="flex items-center space-x-4">
+<span>Quantum-Safe Key: Level 5 Dilithium</span>
+<span>·</span>
+<span class="text-ink-primary">Policy Version: v2.4.1</span>
+</div>
+</div>
+</div></main>
+</div>
+</body></html>

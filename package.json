@@ -1,0 +1,25 @@
+{
+  "name": "qore-escrow-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "QoreEscrow AI: Post-Quantum Code-Audit and Bounty Settlement Agent on QoreChain (qorechain-diana)",
+  "scripts": {
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "typecheck": "npm --prefix web run typecheck",
+    "compile:contracts": "node scripts/compile-contract.mjs",
+    "test:pqc": "npm --prefix web run test:pqc",
+    "testnet:proofs": "npm --prefix web run testnet:proofs"
+  },
+  "dependencies": {
+    "@qorechain/evm": "^0.14.0",
+    "@qorechain/pqc": "^0.2.3",
+    "@qorechain/qoreseal": "^0.1.0",
+    "@qorechain/qoresign": "^0.2.0",
+    "@qorechain/qorex-types": "^0.1.0",
+    "@qorechain/sdk": "^0.14.0",
+    "viem": "^2.30.0"
+  }
+}

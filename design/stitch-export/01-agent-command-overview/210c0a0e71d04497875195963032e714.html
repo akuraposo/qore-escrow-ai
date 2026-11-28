@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Command Overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            canvas: '#F5F6FA',
+            cobalt: '#2845FF',
+            'cobalt-deep': '#1D35D8',
+            obsidian: '#0F1014',
+            hairline: '#EAECEF',
+            'border-pill': '#E2E4EA',
+            'ink-primary': '#111216',
+            'ink-secondary': '#6E7280',
+            'ink-muted': '#9A9EAB',
+            'status-emerald': '#22B573',
+            'status-orange': '#FF6D28',
+            'surface-subtle': '#EEF0F6',
+            'chart-muted': '#E6E9F2',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Tabular numeric discipline across all figures */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    
+    /* Diagonal hatch pattern */
+    .hatch-pattern {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.28),
+        rgba(255, 255, 255, 0.28) 3px,
+        transparent 3px,
+        transparent 7px
+      );
+    }
+    .hatch-pattern-subtle {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(17, 18, 22, 0.04),
+        rgba(17, 18, 22, 0.04) 2.5px,
+        transparent 2.5px,
+        transparent 6px
+      );
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink-primary font-sans antialiased min-h-screen p-0 m-0">
+
+  <!-- Main Container: 1440px desktop frame with 72px topbar -->
+  <div class="max-w-[1440px] mx-auto min-h-screen flex flex-col">
+    
+    <!-- Top Navigation Bar: 72px height, 3-zone flex, zero sidebar -->
+    <header class="h-[72px] px-8 bg-white border-b border-hairline flex items-center justify-between sticky top-0 z-30">
+      
+      <!-- Left: Bold Geometric Wordmark -->
+      <div class="flex items-center space-x-3">
+        <div class="w-8 h-8 rounded-xl bg-cobalt flex items-center justify-center text-white">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="flex items-baseline space-x-1.5">
+          <span class="text-[17px] font-bold tracking-tight text-ink-primary">QoreEscrow</span>
+          <span class="text-[11px] font-semibold tracking-wider text-cobalt bg-cobalt/10 px-1.5 py-0.5 rounded-full uppercase font-mono">AI</span>
+        </div>
+      </div>
+
+      <!-- Center: 4 Centered Floating White Pill Tabs -->
+      <nav class="flex items-center space-x-1 bg-surface-subtle p-1 rounded-full border border-hairline">
+        <button class="px-5 py-1.5 rounded-full text-[13px] font-semibold text-white bg-obsidian transition-all shadow-none">
+          Overview
+        </button>
+        <button class="px-5 py-1.5 rounded-full text-[13px] font-medium text-ink-secondary hover:text-ink-primary transition-all">
+          Audit Lab
+        </button>
+        <button class="px-5 py-1.5 rounded-full text-[13px] font-medium text-ink-secondary hover:text-ink-primary transition-all">
+          Smart Account
+        </button>
+        <button class="px-5 py-1.5 rounded-full text-[13px] font-medium text-ink-secondary hover:text-ink-primary transition-all">
+          On-Chain Proofs
+        </button>
+      </nav>
+
+      <!-- Right: Status indicator + Connected QoreX Avatar Pill -->
+      <div class="flex items-center space-x-3">
+        <!-- Testnet Badge Pill -->
+        <div class="flex items-center space-x-2 px-3.5 py-1.5 bg-white border border-border-pill rounded-full">
+          <span class="w-2 h-2 rounded-full bg-status-emerald animate-pulse"></span>
+          <span class="text-[12px] font-mono font-medium text-ink-secondary tracking-tight">qorechain-diana</span>
+        </div>
+
+        <!-- Wallet / Connected Agent Chip -->
+        <div class="flex items-center space-x-2.5 pl-2 pr-3.5 py-1 bg-white border border-border-pill rounded-full hover:border-ink-secondary transition-all cursor-pointer">
+          <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-cobalt to-indigo-400 flex items-center justify-center text-white text-[11px] font-bold font-mono">
+            QX
+          </div>
+          <div class="flex flex-col text-left">
+            <div class="flex items-center space-x-1.5">
+              <span class="text-[12px] font-medium text-ink-primary">QoreX</span>
+              <span class="text-[10px] text-ink-muted">·</span>
+              <span class="text-[11px] font-mono text-ink-secondary">qor1...8f2a</span>
+            </div>
+          </div>
+          <svg class="w-3.5 h-3.5 text-ink-muted ml-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Canvas -->
+    <main class="flex-1 p-8">
+      
+      <!-- Sub-header bar: context & breadcrumb metadata -->
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h1 class="text-[20px] font-semibold text-ink-primary tracking-tight">Agent Command Overview</h1>
+          <p class="text-[13px] text-ink-secondary mt-0.5">Autonomous execution engine listening to Diana EVM precompiles & bounty registries</p>
+        </div>
+        <div class="flex items-center space-x-2.5">
+          <span class="text-[12px] font-mono text-ink-muted bg-white px-3 py-1.5 rounded-full border border-hairline">Epoch #84,192 · Block 4,891,024</span>
+          <button class="text-[12px] font-semibold text-ink-primary bg-white hover:bg-surface-subtle px-4 py-1.5 rounded-full border border-border-pill transition-colors flex items-center space-x-1.5">
+            <svg class="w-3.5 h-3.5 text-cobalt" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span>Execute Audit Run</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bento Grid (3+2 Asymmetric Layout) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+        <!-- ================= TOP ROW: 3 EQUAL COLUMNS ================= -->
+
+        <!-- CARD 1: Electric Cobalt Hero Insight Card -->
+        <div class="relative bg-cobalt rounded-3xl p-7 text-white flex flex-col justify-between overflow-hidden min-h-[290px] border border-cobalt/20">
+          
+          <!-- Concentric Geometric White Line Arcs (Ultra-thin 1px) -->
+          <svg class="absolute -right-16 -top-16 w-80 h-80 pointer-events-none opacity-30" viewBox="0 0 300 300" fill="none">
+            <circle cx="200" cy="100" r="70" stroke="white" stroke-width="1" stroke-dasharray="2 3"/>
+            <circle cx="200" cy="100" r="115" stroke="white" stroke-width="1"/>
+            <circle cx="200" cy="100" r="160" stroke="white" stroke-width="1"/>
+            <circle cx="200" cy="100" r="210" stroke="white" stroke-width="1" stroke-dasharray="4 4"/>
+            <circle cx="200" cy="100" r="260" stroke="white" stroke-width="1"/>
+          </svg>
+
+          <!-- Top Meta Row -->
+          <div class="relative z-10 flex items-center justify-between">
+            <div class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full border border-white/30 bg-white/10 backdrop-blur-none text-[12px] font-medium tracking-wide">
+              <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+              <span>PQC Agent Live</span>
+            </div>
+            
+            <button class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors border border-white/20 text-white" title="Refresh state">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Bottom Editorial Headline -->
+          <div class="relative z-10 mt-12">
+            <div class="text-[11px] font-mono tracking-wider uppercase text-white/70 mb-2">Autonomous Settlement Velocity</div>
+            <h2 class="text-[25px] font-normal tracking-tight text-white leading-tight">
+              Autonomous Agent Settled 14 Audited Bounties Under ML-DSA-87
+            </h2>
+            <div class="mt-4 flex items-center space-x-3 text-[12px] text-white/80 font-mono">
+              <span class="flex items-center space-x-1">
+                <svg class="w-3.5 h-3.5 text-white/90" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                <span>Dilithium-5 Verified</span>
+              </span>
+              <span>·</span>
+              <span>0 Escrow Breaches</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: On-Chain PQC Proofs -->
+        <div class="bg-white rounded-3xl p-7 border border-hairline flex flex-col justify-between min-h-[290px]">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="text-[15px] font-medium text-ink-primary">On-Chain PQC Proofs</h3>
+              <span class="text-[12px] font-medium text-ink-secondary bg-surface-subtle px-3 py-1 rounded-full border border-hairline">
+                5/5 Testnet Verified
+              </span>
+            </div>
+
+            <!-- KPI Block -->
+            <div class="mt-5 flex items-baseline space-x-3">
+              <div class="text-[44px] font-normal tracking-tight text-ink-primary tabular-nums leading-none">
+                100%
+              </div>
+              <span class="text-[13px] font-medium text-status-emerald flex items-center space-x-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Proof of Possession valid</span>
+              </span>
+            </div>
+
+            <!-- 3-Segment Progress Bar -->
+            <div class="mt-6">
+              <div class="h-2.5 w-full bg-surface-subtle rounded-full overflow-hidden flex gap-1 p-0.5">
+                <div class="h-full bg-cobalt rounded-full" style="width: 48%" title="ML-DSA-87 PoP: 48%"></div>
+                <div class="h-full bg-status-orange rounded-full" style="width: 32%" title="KEM Registry: 32%"></div>
+                <div class="h-full bg-ink-muted/50 rounded-full" style="width: 20%" title="Smart Account: 20%"></div>
+              </div>
+
+              <!-- Segment Labels -->
+              <div class="mt-3.5 flex items-center justify-between text-[11px] text-ink-secondary">
+                <div class="flex items-center space-x-1.5">
+                  <span class="w-2 h-2 rounded-full bg-cobalt"></span>
+                  <span class="font-medium text-ink-primary">ML-DSA-87 PoP</span>
+                </div>
+                <div class="flex items-center space-x-1.5">
+                  <span class="w-2 h-2 rounded-full bg-status-orange"></span>
+                  <span>KEM Registry</span>
+                </div>
+                <div class="flex items-center space-x-1.5">
+                  <span class="w-2 h-2 rounded-full bg-ink-muted"></span>
+                  <span>Smart Account</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Action Outline Pills with Icons -->
+          <div class="pt-5 border-t border-hairline flex items-center space-x-2.5">
+            <button class="flex-1 inline-flex items-center justify-center space-x-1.5 px-3.5 py-2 rounded-full border border-border-pill hover:border-ink-primary text-[12px] font-medium text-ink-primary bg-white hover:bg-surface-subtle transition-all">
+              <svg class="w-3.5 h-3.5 text-cobalt" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+              </svg>
+              <span>Run CBOM Scan</span>
+            </button>
+
+            <button class="flex-1 inline-flex items-center justify-center space-x-1.5 px-3.5 py-2 rounded-full border border-border-pill hover:border-ink-primary text-[12px] font-medium text-ink-primary bg-white hover:bg-surface-subtle transition-all">
+              <svg class="w-3.5 h-3.5 text-ink-secondary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+              <span>Open EVM Window</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- CARD 3: Audit Pass Rate & Weekly Velocity Bar Chart -->
+        <div class="bg-white rounded-3xl p-7 border border-hairline flex flex-col justify-between min-h-[290px]">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="text-[15px] font-medium text-ink-primary">Audit Pass Rate</h3>
+              <div class="w-7 h-7 rounded-full bg-surface-subtle flex items-center justify-center text-ink-secondary">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- KPI & Subtitle -->
+            <div class="mt-3">
+              <div class="text-[44px] font-normal tracking-tight text-ink-primary tabular-nums leading-none">
+                86%
+              </div>
+              <p class="text-[12px] text-ink-secondary mt-1">Autonomous settlement rate</p>
+            </div>
+          </div>
+
+          <!-- 7-Day Mon-Sun Stacked Pill Bar Chart -->
+          <div class="mt-6 pt-2">
+            <div class="h-28 flex items-end justify-between gap-2.5 px-1 relative">
+              
+              <!-- Floating Tooltip Pill over Friday (Peak) -->
+              <div class="absolute -top-3 left-[65%] -translate-x-1/2 bg-obsidian text-white text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full z-10 shadow-none">
+                94%
+              </div>
+
+              <!-- Mon: 68% -->
+              <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="w-full bg-chart-muted rounded-xl relative overflow-hidden" style="height: 52px;">
+                  <div class="absolute bottom-0 w-full h-4 hatch-pattern-subtle"></div>
+                </div>
+                <span class="text-[11px] font-medium text-ink-muted">Mon</span>
+              </div>
+
+              <!-- Tue: 72% -->
+              <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="w-full bg-chart-muted rounded-xl relative overflow-hidden" style="height: 60px;">
+                  <div class="absolute bottom-0 w-full h-4 hatch-pattern-subtle"></div>
+                </div>
+                <span class="text-[11px] font-medium text-ink-muted">Tue</span>
+              </div>
+
+              <!-- Wed: 64% -->
+              <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="w-full bg-chart-muted rounded-xl relative overflow-hidden" style="height: 48px;">
+                  <div class="absolute bottom-0 w-full h-4 hatch-pattern-subtle"></div>
+                </div>
+                <span class="text-[11px] font-medium text-ink-muted">Wed</span>
+              </div>
+
+              <!-- Thu: 80% -->
+              <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="w-full bg-chart-muted rounded-xl relative overflow-hidden" style="height: 72px;">
+                  <div class="absolute bottom-0 w-full h-4 hatch-pattern-subtle"></div>
+                </div>
+                <span class="text-[11px] font-medium text-ink-muted">Thu</span>
+              </div>
+
+              <!-- Fri (PEAK): 94% Signal Orange -->
+              <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="w-full bg-status-orange rounded-xl relative overflow-hidden" style="height: 94px;">
+                  <div class="absolute inset-0 hatch-pattern opacity-40"></div>
+                </div>
+                <span class="text-[11px] font-bold text-ink-primary">Fri</span>
+              </div>
+
+              <!-- Sat: 58% -->
+              <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="w-full bg-chart-muted rounded-xl relative overflow-hidden" style="height: 42px;">
+                  <div class="absolute bottom-0 w-full h-4 hatch-pattern-subtle"></div>
+                </div>
+                <span class="text-[11px] font-medium text-ink-muted">Sat</span>
+              </div>
+
+              <!-- Sun: 62% -->
+              <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="w-full bg-chart-muted rounded-xl relative overflow-hidden" style="height: 46px;">
+                  <div class="absolute bottom-0 w-full h-4 hatch-pattern-subtle"></div>
+                </div>
+                <span class="text-[11px] font-medium text-ink-muted">Sun</span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ================= BOTTOM ROW: 2:1 ASYMMETRIC SPLIT ================= -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-5">
+
+        <!-- CARD 4: Wide 2-Column Bounty Settlement Ledger -->
+        <div class="lg:col-span-2 bg-white rounded-3xl p-7 border border-hairline flex flex-col justify-between">
+          
+          <!-- Ledger Header & Subtitle -->
+          <div>
+            <div class="flex items-center justify-between pb-4 border-b border-hairline">
+              <div>
+                <h3 class="text-[16px] font-medium text-ink-primary">Bounty Settlement Ledger</h3>
+                <p class="text-[12px] font-mono text-ink-secondary mt-0.5">qorechain-diana · EVM 9800 precompile audit loop</p>
+              </div>
+
+              <!-- Filter / Search Buttons -->
+              <div class="flex items-center space-x-2">
+                <button class="w-8 h-8 rounded-full border border-border-pill flex items-center justify-center text-ink-secondary hover:text-ink-primary hover:border-ink-secondary transition-colors" title="Search bounties">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </button>
+                <button class="w-8 h-8 rounded-full border border-border-pill flex items-center justify-center text-ink-secondary hover:text-ink-primary hover:border-ink-secondary transition-colors" title="Filter ledger">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Ledger Table Rows (4 crisp rows) -->
+            <div class="divide-y divide-hairline">
+              
+              <!-- Row 1: BountyEscrow PQC Fix -->
+              <div class="py-3.5 flex items-center justify-between hover:bg-canvas/50 px-2 rounded-xl transition-colors">
+                <div class="flex items-center space-x-3.5">
+                  <div class="w-9 h-9 rounded-xl bg-cobalt/10 text-cobalt flex items-center justify-center font-mono text-[13px] font-bold">
+                    BE
+                  </div>
+                  <div>
+                    <div class="text-[13px] font-semibold text-ink-primary">BountyEscrow PQC Fix</div>
+                    <div class="text-[11px] font-mono text-ink-secondary">7 Nov, 3:20 PM · PR #182</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center space-x-6">
+                  <!-- Status Pill -->
+                  <div class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-status-emerald/10 border border-status-emerald/20 text-[11px] font-medium text-status-emerald">
+                    <span class="w-1.5 h-1.5 rounded-full bg-status-emerald"></span>
+                    <span>Settled</span>
+                  </div>
+
+                  <!-- Method Pill -->
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-subtle font-mono text-[11px] text-ink-secondary border border-hairline">
+                    MsgExecuteEVM
+                  </span>
+
+                  <!-- Tabular Amount -->
+                  <div class="w-28 text-right font-mono text-[13px] font-semibold text-ink-primary tabular-nums">
+                    - 0.45 QOR
+                  </div>
+
+                  <!-- Action -->
+                  <button class="text-ink-muted hover:text-ink-primary" title="Inspect">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Row 2: ML-KEM Envelope Patch -->
+              <div class="py-3.5 flex items-center justify-between hover:bg-canvas/50 px-2 rounded-xl transition-colors">
+                <div class="flex items-center space-x-3.5">
+                  <div class="w-9 h-9 rounded-xl bg-indigo-50 text-cobalt flex items-center justify-center font-mono text-[13px] font-bold">
+                    KP
+                  </div>
+                  <div>
+                    <div class="text-[13px] font-semibold text-ink-primary">ML-KEM Envelope Patch</div>
+                    <div class="text-[11px] font-mono text-ink-secondary">6 Nov, 12:45 PM · Kyber-1024</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center space-x-6">
+                  <!-- Status Pill -->
+                  <div class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-status-emerald/10 border border-status-emerald/20 text-[11px] font-medium text-status-emerald">
+                    <span class="w-1.5 h-1.5 rounded-full bg-status-emerald"></span>
+                    <span>Settled</span>
+                  </div>
+
+                  <!-- Method Pill -->
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-subtle font-mono text-[11px] text-ink-secondary border border-hairline">
+                    MsgExecuteEVM
+                  </span>
+
+                  <!-- Tabular Amount -->
+                  <div class="w-28 text-right font-mono text-[13px] font-semibold text-ink-primary tabular-nums">
+                    - 12.00 fUSD
+                  </div>
+
+                  <!-- Action -->
+                  <button class="text-ink-muted hover:text-ink-primary" title="Inspect">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Row 3: CrossVM Guard Audit -->
+              <div class="py-3.5 flex items-center justify-between hover:bg-canvas/50 px-2 rounded-xl transition-colors">
+                <div class="flex items-center space-x-3.5">
+                  <div class="w-9 h-9 rounded-xl bg-blue-50 text-cobalt flex items-center justify-center font-mono text-[13px] font-bold">
+                    CG
+                  </div>
+                  <div>
+                    <div class="text-[13px] font-semibold text-ink-primary">CrossVM Guard Audit</div>
+                    <div class="text-[11px] font-mono text-ink-secondary">5 Nov, 5:37 PM · CosmWasm-to-EVM</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center space-x-6">
+                  <!-- Status Pill -->
+                  <div class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-cobalt/10 border border-cobalt/20 text-[11px] font-medium text-cobalt">
+                    <span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>
+                    <span>Sealed</span>
+                  </div>
+
+                  <!-- Method Pill -->
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-subtle font-mono text-[11px] text-ink-secondary border border-hairline">
+                    QoreSeal
+                  </span>
+
+                  <!-- Tabular Amount -->
+                  <div class="w-28 text-right font-mono text-[13px] font-semibold text-ink-primary tabular-nums">
+                    - 0.60 QOR
+                  </div>
+
+                  <!-- Action -->
+                  <button class="text-ink-muted hover:text-ink-primary" title="Inspect">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Row 4: Over-Cap Critical Finding -->
+              <div class="py-3.5 flex items-center justify-between hover:bg-canvas/50 px-2 rounded-xl transition-colors">
+                <div class="flex items-center space-x-3.5">
+                  <div class="w-9 h-9 rounded-xl bg-orange-50 text-status-orange flex items-center justify-center font-mono text-[13px] font-bold">
+                    OC
+                  </div>
+                  <div>
+                    <div class="text-[13px] font-semibold text-ink-primary">Over-Cap Critical Finding</div>
+                    <div class="text-[11px] font-mono text-ink-secondary">5 Nov, 11:02 AM · Exceeds Daily Cap</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center space-x-6">
+                  <!-- Status Pill: Escalated -->
+                  <div class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-status-orange/10 border border-status-orange/20 text-[11px] font-medium text-status-orange">
+                    <span class="w-1.5 h-1.5 rounded-full bg-status-orange"></span>
+                    <span>Escalated</span>
+                  </div>
+
+                  <!-- Method Pill -->
+                  <span class="px-2.5 py-0.5 rounded-full bg-orange-50 font-mono text-[11px] text-status-orange border border-status-orange/20">
+                    qorex://propose
+                  </span>
+
+                  <!-- Tabular Amount -->
+                  <div class="w-28 text-right font-mono text-[13px] font-semibold text-status-orange tabular-nums">
+                    Blocked &gt; Cap
+                  </div>
+
+                  <!-- Action -->
+                  <button class="text-ink-muted hover:text-ink-primary" title="Inspect">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Bottom Ledger Status Summary -->
+          <div class="pt-4 border-t border-hairline flex items-center justify-between text-[12px] text-ink-secondary">
+            <span class="font-mono">Showing 4 of 14 settlements today</span>
+            <a href="#" class="text-cobalt font-medium hover:underline flex items-center space-x-1">
+              <span>View Full On-Chain Ledger</span>
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- CARD 5: Right 1-Column SpendingRule Budget -->
+        <div class="bg-white rounded-3xl p-7 border border-hairline flex flex-col justify-between">
+          
+          <div>
+            <!-- Card Header & Dropdown Pill -->
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-[16px] font-medium text-ink-primary">SpendingRule Budget</h3>
+                <p class="text-[12px] text-ink-secondary mt-0.5">Automated settlement cap</p>
+              </div>
+
+              <!-- Timeframe pill selector -->
+              <div class="px-3 py-1 rounded-full border border-border-pill text-[12px] font-medium text-ink-primary bg-white flex items-center space-x-1.5 cursor-pointer">
+                <span>Daily Cap</span>
+                <svg class="w-3.5 h-3.5 text-ink-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- 4 Stepped Vertical Rounded Bars with Cap Threshold -->
+            <div class="mt-8 relative h-48 flex items-end justify-between gap-3 px-2">
+              
+              <!-- Dashed Horizontal Threshold Line across bars -->
+              <div class="absolute left-0 right-0 top-[33%] border-b border-dashed border-ink-secondary/30 z-10 flex items-center justify-end pointer-events-none">
+                <span class="bg-obsidian text-white text-[10px] font-mono font-medium px-2 py-0.5 rounded-full -mt-2.5 mr-1 shadow-none">
+                  1.50 QOR Cap
+                </span>
+              </div>
+
+              <!-- Bar 1: 67% (Cobalt with diagonal hatch) -->
+              <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end relative z-0">
+                <div class="w-full bg-cobalt rounded-xl relative overflow-hidden flex items-start justify-center pt-2" style="height: 120px;">
+                  <div class="absolute inset-0 hatch-pattern opacity-30"></div>
+                  <span class="text-[12px] font-bold text-white font-mono relative z-10">67%</span>
+                </div>
+                <span class="text-[11px] font-mono font-medium text-ink-primary">1.01 QOR</span>
+                <span class="text-[10px] text-ink-muted">Settled</span>
+              </div>
+
+              <!-- Bar 2: 53% -->
+              <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end relative z-0">
+                <div class="w-full bg-chart-muted rounded-xl relative overflow-hidden flex items-start justify-center pt-2" style="height: 95px;">
+                  <div class="absolute bottom-0 w-full h-8 hatch-pattern-subtle"></div>
+                  <span class="text-[12px] font-semibold text-ink-secondary font-mono relative z-10">53%</span>
+                </div>
+                <span class="text-[11px] font-mono text-ink-secondary">0.79 QOR</span>
+                <span class="text-[10px] text-ink-muted">Reserved</span>
+              </div>
+
+              <!-- Bar 3: 45% -->
+              <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end relative z-0">
+                <div class="w-full bg-chart-muted rounded-xl relative overflow-hidden flex items-start justify-center pt-2" style="height: 80px;">
+                  <div class="absolute bottom-0 w-full h-8 hatch-pattern-subtle"></div>
+                  <span class="text-[12px] font-semibold text-ink-secondary font-mono relative z-10">45%</span>
+                </div>
+                <span class="text-[11px] font-mono text-ink-secondary">0.67 QOR</span>
+                <span class="text-[10px] text-ink-muted">Pending</span>
+              </div>
+
+              <!-- Bar 4: 38% -->
+              <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end relative z-0">
+                <div class="w-full bg-chart-muted rounded-xl relative overflow-hidden flex items-start justify-center pt-2" style="height: 68px;">
+                  <div class="absolute bottom-0 w-full h-8 hatch-pattern-subtle"></div>
+                  <span class="text-[12px] font-semibold text-ink-secondary font-mono relative z-10">38%</span>
+                </div>
+                <span class="text-[11px] font-mono text-ink-secondary">0.57 QOR</span>
+                <span class="text-[10px] text-ink-muted">Buffer</span>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Bottom Security Rule Info -->
+          <div class="pt-5 border-t border-hairline mt-4">
+            <div class="flex items-center justify-between text-[11px] text-ink-secondary">
+              <span class="flex items-center space-x-1.5">
+                <span class="w-2 h-2 rounded-full bg-status-emerald"></span>
+                <span>Rule: Hard Daily Cap</span>
+              </span>
+              <span class="font-mono text-ink-primary font-medium">Precompile 0x...0a01</span>
+            </div>
+            <p class="text-[11px] text-ink-muted mt-1 leading-relaxed">
+              Transactions exceeding 1.50 QOR are automatically routed to multi-sig proposal via <code class="text-status-orange font-mono">qorex://propose</code>.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

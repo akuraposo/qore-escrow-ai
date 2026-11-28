@@ -1,0 +1,21 @@
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/lcd/*"
+  to = "https://api-testnet.qore.host/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/evm-rpc/*"
+  to = "https://evm-testnet.qore.host/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

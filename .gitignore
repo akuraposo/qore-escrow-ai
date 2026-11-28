@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+web/node_modules/
+
+# Build outputs
+dist/
+web/dist/
+.netlify/
+
+# Secrets & wallets (NEVER commit)
+.env
+.env.*
+!.env.example
+!web/.env.example
+*.pem
+*.key
+wallets/
+secrets/
+.testnet-keys.json
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Agent Command Overview</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            canvas: '#F5F6FA',
+            cobalt: '#2845FF',
+            'cobalt-deep': '#1D35D8',
+            obsidian: '#0F1014',
+            hairline: '#EAECEF',
+            'border-pill': '#E2E4EA',
+            'ink-primary': '#111216',
+            'ink-secondary': '#6E7280',
+            'ink-muted': '#9A9EAB',
+            'status-emerald': '#22B573',
+            'status-orange': '#FF6D28',
+            'surface-subtle': '#EEF0F6',
+            'chart-muted': '#E6E9F2',
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Tabular numeric discipline across all figures */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    
+    /* Diagonal hatch pattern */
+    .hatch-pattern {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.28),
+        rgba(255, 255, 255, 0.28) 3px,
+        transparent 3px,
+        transparent 7px
+      );
+    }
+    .hatch-pattern-subtle {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(17, 18, 22, 0.04),
+        rgba(17, 18, 22, 0.04) 2.5px,
+        transparent 2.5px,
+        transparent 6px
+      );
+    }
+  </style>
+<meta content="web_standard" name="shell-type"/></head>
+<body class="bg-canvas text-ink-primary font-sans antialiased min-h-screen p-0 m-0">
+<!-- Main Container: 1440px desktop frame with 72px topbar -->
+<div class="max-w-[1440px] mx-auto min-h-screen flex flex-col">
+<!-- Top Navigation Bar: 72px height, 3-zone flex, zero sidebar -->
+<header class="h-[72px] px-8 bg-white border-b border-hairline flex items-center justify-between sticky top-0 z-30">
+<!-- Left: Bold Geometric Wordmark -->
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-xl bg-cobalt flex items-center justify-center text-white">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="18">
+<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+</svg>
+</div>
+<div class="flex items-baseline space-x-1.5">
+<span class="text-[17px] font-bold tracking-tight text-ink-primary">QoreEscrow</span>
+<span class="text-[11px] font-semibold tracking-wider text-cobalt bg-cobalt/10 px-1.5 py-0.5 rounded-full uppercase font-mono">AI</span>
+</div>
+</div>
+<!-- Center: 4 Centered Floating White Pill Tabs -->
+<nav class="flex items-center space-x-1 bg-surface-subtle p-1 rounded-full border border-hairline">
+<button class="px-5 py-1.5 rounded-full text-[13px] font-semibold text-white bg-obsidian transition-all shadow-none">
+          Overview
+        </button>
+<button class="px-5 py-1.5 rounded-full text-[13px] font-medium text-ink-secondary hover:text-ink-primary transition-all">
+          Audit Lab
+        </button>
+<button class="px-5 py-1.5 rounded-full text-[13px] font-medium text-ink-secondary hover:text-ink-primary transition-all">
+          Smart Account
+        </button>
+<button class="px-5 py-1.5 rounded-full text-[13px] font-medium text-ink-secondary hover:text-ink-primary transition-all">
+          On-Chain Proofs
+        </button>
+</nav>
+<!-- Right: Status indicator + Connected QoreX Avatar Pill -->
+<div class="flex items-center space-x-3">
+<!-- Testnet Badge Pill -->
+<div class="flex items-center space-x-2 px-3.5 py-1.5 bg-white border border-border-pill rounded-full">
+<span class="w-2 h-2 rounded-full bg-status-emerald animate-pulse"></span>
+<span class="text-[12px] font-mono font-medium text-ink-secondary tracking-tight">qorechain-diana</span>
+</div>
+<!-- Wallet / Connected Agent Chip -->
+<div class="flex items-center space-x-2.5 pl-2 pr-3.5 py-1 bg-white border border-border-pill rounded-full hover:border-ink-secondary transition-all cursor-pointer">
+<div class="w-7 h-7 rounded-full bg-gradient-to-tr from-cobalt to-indigo-400 flex items-center justify-center text-white text-[11px] font-bold font-mono">
+            QX
+          </div>
+<div class="flex flex-col text-left">
+<div class="flex items-center space-x-1.5">
+<span class="text-[12px] font-medium text-ink-primary">QoreX</span>
+<span class="text-[10px] text-ink-muted">·</span>
+<span class="text-[11px] font-mono text-ink-secondary">qor1...8f2a</span>
+</div>
+</div>
+<svg class="w-3.5 h-3.5 text-ink-muted ml-0.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-8"><div class="flex flex-col w-full">
+<!-- Interactive Top Navigation Synchronization -->
+<script>
+    (function syncHeaderNav() {
+      const headerNav = document.querySelector('header nav');
+      if (headerNav) {
+        const buttons = headerNav.querySelectorAll('button');
+        if (buttons.length >= 4) {
+          // Reset all tabs to inactive pill style
+          buttons.forEach(btn => {
+            btn.className = "px-5 py-1.5 rounded-full font-micro-label text-micro-label text-ink-secondary hover:text-ink-primary transition-all";
+          });
+          // Set Audit Lab (2nd pill) to active Obsidian
+          buttons[1].className = "px-5 py-1.5 rounded-full font-micro-label text-micro-label text-on-primary bg-ink-obsidian transition-all shadow-none";
+        }
+      }
+    })();
+  </script>
+<!-- Page Header & Global Context Bar -->
+<section class="w-full max-w-[1320px] mx-auto mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-accent-cobalt/10 text-accent-cobalt font-mono-data text-[11px] font-semibold tracking-wider uppercase">PQC Security Engine</span>
+<span class="text-ink-muted text-micro-label font-micro-label">·</span>
+<span class="text-ink-secondary text-micro-label font-micro-label uppercase tracking-wider">Module 03 // Runtime Triage</span>
+</div>
+<h1 class="text-ink-primary font-headline-hero text-headline-hero font-bold tracking-tight">PQC Code-Audit &amp; QoreSeal Lab</h1>
+<p class="text-ink-secondary font-body-default text-body-default">Autonomous CBOM triage, post-quantum cryptographic verification &amp; hybrid KEM encapsulation engine.</p>
+</div>
+<div class="flex items-center gap-2.5 self-start md:self-end">
+<div class="flex items-center gap-2 px-3.5 py-1.5 bg-surface rounded-full shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-cobalt animate-ping"></span>
+<span class="font-mono-data text-micro-label text-ink-secondary tabular-nums">Target: PR #184 · Diana EVM 9800</span>
+</div>
+<button class="flex items-center gap-1.5 px-4 py-1.5 bg-surface text-ink-primary hover:bg-surface-subtle font-micro-label text-micro-label font-semibold rounded-full shadow-sm transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[15px] text-ink-secondary">refresh</span>
+<span>Re-Index CBOM</span>
+</button>
+</div>
+</section>
+<!-- 2-Column Split Bento Grid (approx 60% Left, 40% Right, gap 20px) -->
+<div class="w-full max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+<!-- LEFT COLUMN (7 cols: ~58%) -->
+<div class="lg:col-span-7 flex flex-col gap-5">
+<!-- Card 1: Autonomous Code & CBOM Scanner -->
+<div class="bg-surface rounded-[24px] p-6 shadow-sm flex flex-col gap-5">
+<!-- Header with Segmented Pill Toggle -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-1">
+<div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-status-orange"></span>
+<h2 class="text-ink-primary font-card-title text-card-title">Autonomous Code &amp; CBOM Scanner</h2>
+</div>
+<p class="text-ink-secondary font-micro-label text-micro-label mt-0.5">Real-time quantum threat vector mapping against NIST PQC standards</p>
+</div>
+<!-- Segmented Toggle -->
+<div class="inline-flex p-1 bg-surface-subtle rounded-full self-start sm:self-auto">
+<button class="px-3.5 py-1 rounded-full text-micro-label font-micro-label font-semibold bg-ink-obsidian text-on-primary shadow-none">
+              @qorechain/qorescan CBOM
+            </button>
+<button class="px-3.5 py-1 rounded-full text-micro-label font-micro-label text-ink-secondary hover:text-ink-primary transition-colors">
+              AI Static Triage
+            </button>
+</div>
+</div>
+<!-- Code / PR Input Inspection Box -->
+<div class="bg-canvas rounded-2xl p-4 flex flex-col gap-3 relative overflow-hidden">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-surface text-ink-primary font-mono-data text-micro-label shadow-sm">
+                main ← fix/pqc-sig-verify
+              </span>
+<span class="font-mono-data text-micro-label text-ink-muted">contracts/escrow/DianaEscrowVault.sol</span>
+</div>
+<span class="text-status-emerald font-mono-data text-micro-label flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-emerald"></span>
+              Synced L98
+            </span>
+</div>
+<!-- Monospace Code Snippet -->
+<div class="font-mono-data text-micro-label text-ink-primary leading-relaxed bg-surface/80 p-3.5 rounded-xl overflow-x-auto shadow-sm">
+<div class="text-ink-muted select-none">// Quantum Transition Critical: Vulnerable ECDSA Bypass detected</div>
+<div class="text-ink-secondary"><span class="text-accent-cobalt font-semibold">contract</span> DianaEscrowVault <span class="text-ink-muted">{</span></div>
+<div class="pl-4 text-ink-secondary">
+<span class="text-accent-cobalt font-semibold">function</span> <span class="text-status-orange font-semibold">verifyLegacyECDSA</span>(bytes32 digest, bytes calldata sig) <span class="text-accent-cobalt">external</span> <span class="text-ink-muted">{</span>
+</div>
+<div class="pl-8 text-status-crimson bg-status-crimson/5 py-0.5 rounded px-1 -mx-1">
+              address recovered = ecrecover(digest, v, r, s); <span class="text-status-crimson/80 text-[10px]">// SHOR-VULNERABLE (NIST Level 0)</span>
+</div>
+<div class="pl-4 text-ink-secondary"><span class="text-ink-muted">}</span></div>
+<div class="pl-4 text-ink-secondary">
+<span class="text-accent-cobalt font-semibold">function</span> <span class="text-status-emerald font-semibold">settleBountyWithPQC</span>(bytes calldata mlDsaProof) <span class="text-accent-cobalt">external</span> <span class="text-ink-muted">{</span>
+</div>
+<div class="pl-8 text-status-emerald">
+              (bool ok,) = address(0x0000000000000000000000000000000000000a01).call(mlDsaProof);
+            </div>
+<div class="pl-4 text-ink-secondary"><span class="text-ink-muted">}</span></div>
+<div class="text-ink-muted">}</div>
+</div>
+<!-- CTA Banner -->
+<div class="flex items-center justify-between pt-1">
+<span class="text-ink-muted text-micro-label font-micro-label">Evaluated against ML-DSA-87 &amp; ML-KEM-1024</span>
+<button class="inline-flex items-center gap-2 px-4 py-2 bg-ink-obsidian text-on-primary rounded-full hover:bg-ink-primary transition-all shadow-sm font-micro-label text-micro-label font-semibold cursor-pointer">
+<span class="material-symbols-outlined text-[15px]">security_update_good</span>
+<span>Run Autonomous Audit</span>
+</button>
+</div>
+</div>
+<!-- Severity & Triage Score Bar -->
+<div class="p-4 bg-surface-subtle rounded-2xl flex flex-col gap-2.5">
+<div class="flex items-baseline justify-between">
+<div class="flex items-center gap-2">
+<span class="font-kpi-numeral text-[28px] font-bold text-ink-primary tabular-nums tracking-tight">92</span>
+<span class="text-ink-muted font-body-default text-body-default">/ 100</span>
+<span class="ml-2 px-2.5 py-0.5 rounded-full bg-status-orange/15 text-status-orange font-micro-label text-micro-label font-semibold">
+                High PQC Transition Urgency
+              </span>
+</div>
+<span class="text-ink-secondary font-mono-data text-micro-label tabular-nums">2 Critical · 1 Compliant</span>
+</div>
+<!-- 3-Color Micro Segmented Progress Bar -->
+<div class="w-full h-2 rounded-full bg-surface-chart-muted flex overflow-hidden">
+<div class="h-full bg-status-crimson" style="width: 46%" title="Critical Risk: 46%"></div>
+<div class="h-full bg-status-orange" style="width: 32%" title="Urgent Warning: 32%"></div>
+<div class="h-full bg-status-emerald" style="width: 22%" title="Compliant: 22%"></div>
+</div>
+</div>
+<!-- Crisp Findings Table -->
+<div class="flex flex-col">
+<div class="grid grid-cols-12 text-ink-muted font-micro-label text-micro-label uppercase tracking-wider pb-2 px-3">
+<div class="col-span-5">Finding &amp; Target</div>
+<div class="col-span-4">Status / Vector</div>
+<div class="col-span-3 text-right">Action</div>
+</div>
+<div class="divide-y divide-surface-subtle flex flex-col">
+<!-- Row 1 -->
+<div class="grid grid-cols-12 items-center py-3 px-3 hover:bg-surface-subtle/50 rounded-xl transition-colors">
+<div class="col-span-5 flex flex-col">
+<span class="font-ledger-row text-ledger-row text-ink-primary font-semibold">ECDSA-only Signature Detected</span>
+<span class="font-mono-data text-micro-label text-ink-muted">verifyLegacyECDSA()</span>
+</div>
+<div class="col-span-4 flex items-center">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-orange/10 text-status-orange font-micro-label text-micro-label font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-status-orange"></span>
+                  Vulnerable (Shor Risk)
+                </span>
+</div>
+<div class="col-span-3 text-right">
+<button class="px-3 py-1 bg-surface-subtle hover:bg-ink-obsidian hover:text-on-primary text-ink-primary font-micro-label text-micro-label font-medium rounded-full transition-all">
+                  Patch with ML-DSA
+                </button>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-12 items-center py-3 px-3 hover:bg-surface-subtle/50 rounded-xl transition-colors">
+<div class="col-span-5 flex flex-col">
+<span class="font-ledger-row text-ledger-row text-ink-primary font-semibold">pqcKeyStatus Missing possessionCheck</span>
+<span class="font-mono-data text-micro-label text-ink-muted">contracts/escrow/Line 42</span>
+</div>
+<div class="col-span-4 flex items-center">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-crimson/10 text-status-crimson font-micro-label text-micro-label font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-status-crimson"></span>
+                  High Vulnerability
+                </span>
+</div>
+<div class="col-span-3 text-right">
+<button class="px-3 py-1 bg-surface-subtle hover:bg-ink-obsidian hover:text-on-primary text-ink-primary font-micro-label text-micro-label font-medium rounded-full transition-all">
+                  Enforce PoP
+                </button>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-12 items-center py-3 px-3 hover:bg-surface-subtle/50 rounded-xl transition-colors">
+<div class="col-span-5 flex flex-col">
+<span class="font-ledger-row text-ledger-row text-ink-primary font-semibold">ML-DSA-87 Precompile Verified</span>
+<span class="font-mono-data text-micro-label text-ink-muted">0x00...0a01 (Diana Standard)</span>
+</div>
+<div class="col-span-4 flex items-center">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-emerald/10 text-status-emerald font-micro-label text-micro-label font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-status-emerald"></span>
+                  Verified Dilithium-5
+                </span>
+</div>
+<div class="col-span-3 text-right">
+<span class="font-micro-label text-micro-label font-semibold text-status-emerald px-2 py-0.5 rounded-full bg-status-emerald/10">
+                  Compliant
+                </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: QoreSign Contributor Proof -->
+<div class="bg-surface rounded-[24px] p-6 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between pb-1">
+<div>
+<h2 class="text-ink-primary font-card-title text-card-title">QoreSign Contributor Proof</h2>
+<p class="text-ink-secondary font-micro-label text-micro-label mt-0.5">Cryptographic proof-of-authorship signed via Dilithium-5 precompile</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-emerald/10 text-status-emerald font-micro-label text-micro-label font-semibold">
+<span class="w-2 h-2 rounded-full bg-status-emerald"></span>
+            Verified On-Chain via 0x...0a01
+          </span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-canvas p-4 rounded-2xl">
+<!-- Contributor Row -->
+<div class="flex flex-col gap-1.5 bg-surface p-3 rounded-xl shadow-sm">
+<span class="text-ink-muted font-micro-label text-micro-label uppercase tracking-wider">Contributor Identity</span>
+<div class="flex items-center justify-between">
+<span class="font-mono-data text-micro-label text-ink-primary font-medium tabular-nums truncate max-w-[190px]">
+                qor1k892x3df9v0q2w4e8jlnm892...
+              </span>
+<button class="p-1 text-ink-muted hover:text-ink-primary rounded transition-colors" title="Copy Address">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="px-2 py-0.5 bg-accent-cobalt/10 text-accent-cobalt text-[10px] font-semibold rounded-full font-micro-label">Auditor Level 3</span>
+<span class="text-ink-muted text-[11px] font-mono-data">99.8% Trust Score</span>
+</div>
+</div>
+<!-- Signature Hash Breakdown -->
+<div class="flex flex-col gap-1.5 bg-surface p-3 rounded-xl shadow-sm">
+<span class="text-ink-muted font-micro-label text-micro-label uppercase tracking-wider">ML-DSA-87 Signature Digest</span>
+<div class="flex items-center justify-between">
+<span class="font-mono-data text-micro-label text-ink-primary font-medium tabular-nums">
+                0x89f4b...38c1
+              </span>
+<span class="material-symbols-outlined text-status-emerald text-[17px]">verified</span>
+</div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="px-2 py-0.5 bg-surface-subtle text-ink-secondary text-[10px] font-mono-data rounded-full">4595-byte raw sig</span>
+<span class="text-ink-muted text-[11px] font-mono-data">NIST FIPS 204</span>
+</div>
+</div>
+</div>
+<!-- Block Receipt Footer -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pt-1 gap-2">
+<div class="flex items-center gap-2 text-ink-muted font-mono-data text-micro-label">
+<span class="material-symbols-outlined text-[15px] text-ink-secondary">link</span>
+<span>Block #4,891,048</span>
+<span>·</span>
+<span>Gas: 48,200 (Diana Gas Voucher Active)</span>
+</div>
+<span class="text-[11px] font-mono-data text-ink-muted">Timestamp: 2025-05-18 14:02:18 UTC</span>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN (5 cols: ~42%) -->
+<div class="lg:col-span-5 flex flex-col gap-5">
+<!-- HERO CARD: Electric Cobalt Focal Point (Max 1 per screen rule) -->
+<div class="relative bg-accent-cobalt text-on-primary rounded-[24px] p-6 shadow-md overflow-hidden flex flex-col justify-between min-h-[340px]">
+<!-- Thin Concentric Geometric Arc Rings (rgba(255,255,255,0.22)) -->
+<div class="absolute -right-16 -top-16 w-80 h-80 rounded-full border border-white/20 pointer-events-none"></div>
+<div class="absolute -right-8 -top-8 w-64 h-64 rounded-full border border-white/20 pointer-events-none"></div>
+<div class="absolute 0 0 w-48 h-48 rounded-full border border-white/20 pointer-events-none"></div>
+<div class="absolute right-8 top-8 w-32 h-32 rounded-full border border-white/20 pointer-events-none"></div>
+<div class="relative z-10 flex flex-col gap-4">
+<!-- Top Tag Pill -->
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 self-start">
+<span class="w-2 h-2 rounded-full bg-status-emerald animate-pulse"></span>
+<span class="font-micro-label text-micro-label font-semibold text-white tracking-wide uppercase">Sealed Vulnerability Advisory</span>
+</div>
+<div class="flex flex-col gap-2 mt-1">
+<h3 class="font-headline-hero text-headline-hero font-bold tracking-tight text-white leading-tight">
+              Zero-Day Report Sealed with ML-KEM-1024
+            </h3>
+<p class="font-body-default text-body-default text-white/85 leading-relaxed">
+              Report payload encrypted client-side to prevent mempool front-running and quantum harvest-now-decrypt-later vectors.
+            </p>
+</div>
+</div>
+<div class="relative z-10 flex flex-col gap-3 mt-6">
+<!-- Ciphertext Digest Pill -->
+<div class="flex items-center justify-between bg-black/20 backdrop-blur-sm px-3.5 py-2 rounded-full border border-white/15">
+<span class="text-white/70 font-mono-data text-micro-label">kem_ct:</span>
+<span class="font-mono-data text-micro-label text-white tracking-wider tabular-nums font-medium">
+              0x4a8b79f002da99e28f110c4d...
+            </span>
+<span class="material-symbols-outlined text-[16px] text-white/80">lock</span>
+</div>
+<div class="flex items-center justify-between text-white/75 font-micro-label text-micro-label pt-1">
+<span>Kyber-1024 Ephemeral Key Exchange</span>
+<span class="font-mono-data font-semibold">NIST Level 5 Certified</span>
+</div>
+</div>
+</div>
+<!-- Card 2: QoreSeal Client-Side Encryption -->
+<div class="bg-surface rounded-[24px] p-6 shadow-sm flex flex-col gap-5">
+<div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-accent-cobalt"></span>
+<h2 class="text-ink-primary font-card-title text-card-title">QoreSeal Hybrid Envelope</h2>
+</div>
+<p class="text-ink-secondary font-micro-label text-micro-label mt-0.5">End-to-end maintainer disclosure channel</p>
+</div>
+<!-- Maintainer Public Key Lookup Box -->
+<div class="flex flex-col gap-1.5">
+<label class="text-ink-muted font-micro-label text-micro-label uppercase tracking-wider">Maintainer Public Key Lookup</label>
+<div class="bg-canvas p-3 rounded-2xl flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-mono-data text-micro-label text-ink-primary font-medium truncate max-w-[220px]">
+                GET /qorechain/pqc/v1/kem/qor1maintainer...
+              </span>
+<span class="px-2 py-0.5 rounded-full bg-status-emerald/10 text-status-emerald font-mono-data text-[11px] font-semibold">
+                200 OK · Active
+              </span>
+</div>
+<div class="text-[11px] font-mono-data text-ink-muted flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-ink-secondary">key</span>
+<span>KEM PubKey FP: SHA3-256: d8e4...119c</span>
+</div>
+</div>
+</div>
+<!-- Hybrid Envelope Specs List -->
+<div class="flex flex-col divide-y divide-surface-subtle bg-surface-subtle/50 rounded-2xl p-3.5">
+<div class="flex items-center justify-between py-2 text-micro-label">
+<span class="text-ink-muted font-micro-label">Protocol</span>
+<span class="font-mono-data text-ink-primary font-medium text-micro-label">ML-KEM-1024 + X25519 + AES-256-GCM</span>
+</div>
+<div class="flex items-center justify-between py-2 text-micro-label">
+<span class="text-ink-muted font-micro-label">Shared Secret</span>
+<span class="font-mono-data text-ink-primary font-medium text-micro-label">256-bit via HKDF-SHA3</span>
+</div>
+<div class="flex items-center justify-between py-2 text-micro-label">
+<span class="text-ink-muted font-micro-label">Escrow Target</span>
+<span class="font-mono-data text-accent-cobalt font-medium text-micro-label">qorechain-diana::0x77...2b19</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-2.5 pt-1">
+<button class="w-full flex items-center justify-center gap-2 py-3 bg-accent-cobalt hover:bg-accent-cobalt-deep text-on-primary rounded-full transition-all font-micro-label text-micro-label font-semibold shadow-sm cursor-pointer">
+<span class="material-symbols-outlined text-[17px]">enhanced_encryption</span>
+<span>Encrypt &amp; Anchor Digest</span>
+</button>
+<button class="w-full flex items-center justify-between px-5 py-2.5 bg-surface text-ink-primary hover:bg-surface-subtle rounded-full transition-all font-micro-label text-micro-label font-semibold shadow-sm cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-status-emerald"></span>
+<span>Trigger MsgExecuteEVM Payout</span>
+</div>
+<span class="font-mono-data text-ink-secondary tabular-nums">+ 0.85 QOR Escrow</span>
+</button>
+</div>
+<div class="flex items-center justify-center gap-2 text-ink-muted text-[11px] font-mono-data">
+<span class="material-symbols-outlined text-[14px]">shield</span>
+<span>Zero-Knowledge Proof Attached: Groth16 Dilithium Verifier</span>
+</div>
+</div>
+</div>
+</div>
+</div></main>
+</div>
+</body></html>
